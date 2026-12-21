@@ -1,0 +1,9 @@
+{
+  "device_id":"smart-cane-01",
+  "ultrasonic_1":85.5,"ultrasonic_2":null,"ultrasonic_3":null,
+  "accel_x":null,"accel_y":null,"accel_z":null,"tilt_angle":null,
+  "mpu_connected":false,"water_value":100,"water_detected":false,
+  "abnormal_tilt":false,"buzzer_active":true,
+  "vibration_motor_1":true,"vibration_motor_2":false,
+  "wifi_rssi":-62,"uptime_ms":120000,"timestamp":null
+}

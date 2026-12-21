@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Smart Cane | Monitoring Dashboard</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="layout">
+<aside class="sidebar">
+ <a class="brand" href="#overview"><span class="brandmark">S<span>↗</span></span><span>Smart Cane<small>Assistive technology</small></span></a>
+ <div class="nav-label">WORKSPACE</div>
+ <nav aria-label="Main navigation">
+ <a href="#overview" data-page="overview"><span class="navicon">▦</span> Overview</a>
+ <a href="#sensors" data-page="sensors"><span class="navicon">◉</span> Sensors</a>
+ <a href="#activity" data-page="activity"><span class="navicon">≋</span> Activity & alerts <span class="navcount" id="navcount" hidden>0</span></a>
+ <a href="#camera" data-page="camera"><span class="navicon">▣</span> Camera</a>
+ <a href="#settings" data-page="settings"><span class="navicon">⚙</span> Settings</a>
+ </nav>
+ <div class="sidebar-bottom"><div class="device-mini"><span class="device-symbol">⌁</span><div><strong>Smart Cane 01</strong><small>ESP32 · IoT prototype</small></div></div><p>Designed to assist independent mobility. Not a replacement for a white cane or mobility training.</p></div>
+</aside>
+<main id="main">
+ <header class="topbar"><div class="breadcrumbs">Smart Cane <span>/</span> <strong id="crumb">Overview</strong></div><div class="top-actions"><span id="connection" class="pill">Not connected</span><button id="login-open" class="button primary">Sign in</button><button id="signout" class="button subtle" hidden>Sign out</button></div></header>
+ <div class="content">
+ <div class="page-heading"><div><p class="eyebrow">DEVICE MONITORING</p><h1 id="page-title">Overview</h1><p id="page-description">Monitor cane telemetry, sensor activity and safety alerts.</p></div><div class="segmented" aria-label="Data mode"><button id="mode-live" class="selected" aria-pressed="true">Live data</button><button id="mode-demo" aria-pressed="false">Demo mode</button></div></div>
+ <div id="notice" class="notice" role="status">Sign in to receive real device telemetry, or choose Demo mode to explore the dashboard.</div>
+ <section id="page-overview" class="page">
+   <div class="hero">
+    <div class="hero-main"><div class="section-label">DEVICE STATUS</div><div class="hero-status"><span class="status-orb" id="status-orb"></span><h2 id="device-status">Awaiting connection</h2></div><p id="status-detail">No verified readings received.</p><div class="hero-meta"><div><span>Device ID</span><strong>smart-cane-01</strong></div><div><span>Last received</span><strong id="last-received">—</strong></div><div><span>Signal strength</span><strong id="hero-rssi">—</strong></div></div></div>
+    <div class="hero-side"><span class="section-label">NEAREST OBSTACLE</span><div class="big-number"><span id="nearest">—</span><small> cm</small></div><div class="distance-track"><div id="distance-fill"></div></div><p id="nearest-detail">Waiting for sensor readings</p></div>
+   </div>
+   <div class="section-head"><h2>Distance sensors</h2><a href="#sensors">All sensors →</a></div>
+   <div id="distance-cards" class="grid three"></div>
+   <div class="grid main-grid">
+     <article class="panel chart-panel"><div class="panel-heading"><div><h2>Distance history</h2><p>Latest 100 samples · cm</p></div><span class="pill neutral" id="chart-source">No data</span></div><div class="legend"><i class="l1"></i> Sensor 1 <i class="l2"></i> Sensor 2 <i class="l3"></i> Sensor 3</div><div class="chart-wrap"><canvas id="chart" aria-label="Ultrasonic distance history" role="img"></canvas><div id="chart-empty">No readings available</div></div><p class="muted chart-note">Gaps represent unavailable sensor readings.</p></article>
+     <article class="panel"><div class="panel-heading"><div><h2>Latest alerts</h2><p>Current sensor events</p></div><a href="#activity">View all →</a></div><div id="alerts-preview" class="alerts"></div></article>
+   </div>
+   <div class="section-head"><h2>Hardware status</h2><span class="muted">Reported by device</span></div>
+   <div id="hardware-overview" class="grid four"></div>
+ </section>
+ <section id="page-sensors" class="page" hidden>
+   <div class="section-head"><h2>Ultrasonic distance</h2><span class="muted">cm · 3 sensors</span></div><div id="sensor-cards" class="grid three"></div>
+   <div class="grid two"><article class="panel"><div class="panel-heading"><div><h2>MPU6050 orientation</h2><p>Acceleration and relative tilt</p></div><span id="mpu-state" class="pill neutral">Unknown</span></div><div id="motion-values" class="reading-list"></div></article><article class="panel"><div class="panel-heading"><div><h2>Water detection</h2><p>Analog sensor · 12-bit ADC</p></div><span id="water-state" class="pill neutral">Unknown</span></div><div class="big-number"><span id="water-value">—</span><small> / 4095</small></div><div class="distance-track"><div id="water-fill"></div></div><p class="muted">Firmware alert threshold: 500 ADC units.</p></article></div>
+   <div class="section-head"><h2>Actuators & connectivity</h2></div><div id="hardware-sensors" class="grid four"></div><article class="panel"><h2>Device diagnostics</h2><div id="diagnostics" class="reading-list"></div></article>
+ </section>
+ <section id="page-activity" class="page" hidden><article class="panel"><div class="panel-heading"><div><h2>Active alerts</h2><p>Based on the latest reading, not a guarantee of safe surroundings.</p></div><span id="alert-total" class="pill neutral">0 active</span></div><div id="alerts-all" class="alerts"></div></article><article class="panel history-panel"><div class="panel-heading"><div><h2>Recent telemetry</h2><p>Most recent readings first</p></div><span class="pill neutral" id="history-source">No data</span></div><div class="table-scroll"><table><thead><tr><th>Received</th><th>Sensor 1</th><th>Sensor 2</th><th>Sensor 3</th><th>Water</th><th>Tilt</th><th>Alert</th></tr></thead><tbody id="history"></tbody></table></div></article></section>
+ <section id="page-camera" class="page" hidden><div class="grid main-grid"><article class="panel"><div class="panel-heading"><div><h2>Camera feed</h2><p>Optional Raspberry Pi camera integration</p></div><span id="camera-state" class="pill neutral">Not configured</span></div><div class="camera-frame"><img id="camera-image" alt="Configured live camera snapshot" hidden><div id="camera-placeholder"><span class="camera-icon">▣</span><h3>No camera connected</h3><p>Add an HTTPS snapshot or MJPEG stream URL below.</p></div></div><form id="camera-form" class="camera-form"><label for="camera-url">Camera URL</label><input id="camera-url" type="url" placeholder="https://your-camera.example/frame.jpg"><label for="camera-mode">Feed type</label><select id="camera-mode"><option value="snapshot">Snapshot (refresh every 2 seconds)</option><option value="stream">MJPEG stream</option></select><div class="form-actions"><button class="button primary" type="submit">Connect camera</button><button class="button subtle" id="stop-camera" type="button">Disconnect</button></div><p class="muted" id="camera-message"></p></form></article><article class="panel"><div class="panel-heading"><div><h2>Object recognition</h2><p>Future Raspberry Pi module</p></div><span class="pill neutral">Planned</span></div><div class="empty-panel"><span>◎</span><h3>Not integrated</h3><p>Object labels and confidence scores will require a Raspberry Pi model and a detection API. The current ESP32 firmware sends no camera data.</p></div></article></div></section>
+ <section id="page-settings" class="page" hidden><div class="grid two"><article class="panel"><h2>Dashboard access</h2><p class="muted">Only approved Supabase users can access live readings.</p><div class="reading-list"><div><span>Account</span><strong id="account">Signed out</strong></div><div><span>Data source</span><strong id="settings-source">Live</strong></div><div><span>Refresh interval</span><strong>3 seconds</strong></div><div><span>Offline timeout</span><strong>15 seconds</strong></div></div><button id="settings-login" class="button primary">Sign in to dashboard</button></article><article class="panel"><h2>ESP32 wiring reference</h2><div class="reading-list"><div><span>Ultrasonic 1 · TRIG / ECHO</span><strong>32 / 33</strong></div><div><span>Ultrasonic 2 · TRIG / ECHO</span><strong>26 / 25</strong></div><div><span>Ultrasonic 3 · TRIG / ECHO</span><strong>14 / 13</strong></div><div><span>MPU6050 · SDA / SCL</span><strong>18 / 19</strong></div><div><span>Buzzer / Vibration / Water</span><strong>27 / 23 / 34</strong></div></div><p class="muted">Motor 2 is not currently connected. Hardware alert outputs reflect commands, not physical feedback.</p></article></div><article class="panel"><h2>API connection</h2><p class="muted">Firmware uses the deployed HTTPS URL and a server-configured device key.</p><div class="endpoint"><code id="endpoint"></code><button id="copy-endpoint" class="button subtle">Copy</button></div><p id="copy-result" role="status" class="muted"></p></article></section>
+ <footer>Smart Cane · IoT assistive technology project <span id="footer-source">Live data mode</span></footer>
+ </div>
+</main></div>
+<dialog id="login-dialog"><form id="login-form"><div class="panel-heading"><div><h2>Sign in</h2><p>Use your authorized Supabase dashboard account.</p></div><button type="button" id="close-login" class="icon-button" aria-label="Close dialog">×</button></div><label for="email">Email</label><input type="email" id="email" autocomplete="username" required><label for="password">Password</label><input type="password" id="password" autocomplete="current-password" required><p id="login-error" role="alert"></p><button class="button primary full" id="login-submit">Sign in</button></form></dialog>
+</body></html>

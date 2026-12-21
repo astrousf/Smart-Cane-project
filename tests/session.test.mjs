@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {signIn} from '../lib/session.mjs';
+const env={SUPABASE_URL:'https://example.supabase.co',SUPABASE_ANON_KEY:'anon',DASHBOARD_USER_IDS:'approved'};
+const credentials={email:'test@example.com',password:'test-only'};
+const respond=(user)=>async()=>new Response(JSON.stringify({user:{id:user,email:credentials.email},access_token:'test-token',refresh_token:'not-returned',expires_in:3600}),{status:200});
+test('authorized sign in returns access token only',async()=>{const r=await signIn(credentials,env,respond('approved'));assert.equal(r.status,200);assert.equal(r.body.access_token,'test-token');assert.equal(r.body.refresh_token,undefined);});
+test('non-allowlisted user is denied',async()=>assert.equal((await signIn(credentials,env,respond('other'))).status,403));
+test('bad credentials are rejected',async()=>assert.equal((await signIn({},env,respond('approved'))).status,400));
+test('missing backend config fails closed',async()=>assert.equal((await signIn(credentials,{},respond('approved'))).status,503));
